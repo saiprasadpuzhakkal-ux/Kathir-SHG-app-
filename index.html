@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174c3c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Kathir Self Help Group</title>
+<style>
+:root{--green:#174c3c;--green2:#23644f;--bg:#f4f6f4;--card:#fff;--ink:#17231e;--muted:#6b7771;--line:#e4eae6;--red:#b33b35;--gold:#a66b16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 26px;border-radius:0 0 22px 22px}
+.brand{font-size:20px;font-weight:750;letter-spacing:.1px}.hello{opacity:.82;margin-top:5px;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px 15px 100px}
+.summary{background:white;border-radius:18px;padding:16px;margin-top:-12px;box-shadow:0 4px 18px #173d2c10}
+.summary-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.muted{color:var(--muted);font-size:12px}.member-name{font-size:18px;font-weight:700;margin-top:2px}
+.balance{font-size:25px;font-weight:800;color:var(--green);margin-top:8px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.stat{background:#f6f8f6;padding:11px;border-radius:12px}.stat b{display:block;font-size:17px;margin-top:3px}
+.section-title{font-size:17px;font-weight:750;margin:23px 2px 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:16px 14px;min-height:88px;text-align:left;color:var(--ink);font:inherit}
+.tile .ico{font-size:22px}.tile strong{display:block;margin-top:7px}.tile small{color:var(--muted)}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:16px}.panel.active{display:block}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.panel h2{font-size:18px;margin:0}
+button{cursor:pointer;border:0;border-radius:11px;padding:10px 13px;font:600 14px system-ui}
+.primary{background:var(--green);color:white}.light{background:#edf3ef;color:var(--green)}.danger{background:#fff0ef;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:650}
+.empty{padding:18px 8px;color:var(--muted);text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.field{margin:11px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+input,select{width:100%;padding:11px;border:1px solid #d9e1dc;border-radius:10px;background:white;font:inherit;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fab{position:fixed;bottom:23px;left:50%;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;font-size:29px;background:var(--green);color:white;box-shadow:0 6px 18px #153d2c45;z-index:5}
+.notice{font-size:12px;color:var(--gold);background:#fff8e9;padding:10px;border-radius:10px;margin-top:12px;line-height:1.45}
+.modal{display:none;position:fixed;inset:0;background:#10191480;z-index:10;padding:18px;align-items:flex-end;justify-content:center}.modal.show{display:flex}
+.sheet{width:min(100%,560px);max-height:88vh;overflow:auto;background:white;border-radius:20px;padding:18px}.sheet h2{margin:0 0 12px;font-size:19px}
+.actions{display:flex;gap:8px;margin-top:15px}.actions button{flex:1}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:22px 0}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">Kathir Self Help Group</div><div class="hello">Financial records</div></header>
+<main>
+ <section class="summary">
+  <div class="summary-top"><div><div class="muted">SIGNED IN AS (DEMO)</div><div class="member-name" id="who">Saiprasad P</div></div>
+   <select id="role" aria-label="Demo role" style="width:auto;max-width:155px" onchange="changeRole()"><option>Secretary</option><option>President</option><option>Treasurer</option><option>Member</option></select>
+  </div>
+  <div class="muted" style="margin-top:13px">My savings balance</div><div class="balance" id="mySavings">₹0</div>
+  <div class="stats">
+   <div class="stat"><span class="muted">Savings arrears</span><b id="arrears">₹0</b></div>
+   <div class="stat"><span class="muted">Loan balance</span><b id="loanBalance">₹0</b></div>
+   <div class="stat"><span class="muted">Other liabilities</span><b id="liabilities">₹0</b></div>
+   <div class="stat"><span class="muted">Group cash balance</span><b id="cashBalance">₹0</b></div>
+  </div>
+ </section>
+ <div class="section-title">Financial records</div>
+ <div class="tiles">
+  <button class="tile" onclick="openPanel('members')"><span class="ico">👥</span><strong>Members</strong><small>Group member list</small></button>
+  <button class="tile" onclick="openPanel('savings')"><span class="ico">💰</span><strong>Savings</strong><small>Weekly savings records</small></button>
+  <button class="tile" onclick="openPanel('loans')"><span class="ico">🤝</span><strong>Loans</strong><small>Loans and repayments</small></button>
+  <button class="tile" onclick="openPanel('accounts')"><span class="ico">📊</span><strong>Income &amp; Expenses</strong><small>Cash transactions</small></button>
+  <button class="tile" onclick="openPanel('settings')"><span class="ico">⚙️</span><strong>Settings</strong><small>Group financial rules</small></button>
+  <div class="tile" style="background:#f7f9f7;border-style:dashed;color:#89958e"><span class="ico">＋</span><strong>Reserved</strong><small>For future use</small></div>
+ </div>
+ <section class="panel" id="members"><div class="panel-head"><h2>Members</h2><span class="muted" id="memberCount"></span></div><div id="memberTable"></div></section>
+ <section class="panel" id="savings"><div class="panel-head"><h2>Savings</h2></div><div id="savingsTable"></div></section>
+ <section class="panel" id="loans"><div class="panel-head"><h2>Loans</h2></div><div id="loansTable"></div></section>
+ <section class="panel" id="accounts"><div class="panel-head"><h2>Income &amp; Expenses</h2></div><div id="accountsTable"></div></section>
+ <section class="panel" id="settings"><div class="panel-head"><h2>Settings</h2></div>
+  <div class="notice">Demo settings only. In the live app, only the Secretary will be able to change these values. New settings will apply to future weeks and new loans; existing records keep their original terms.</div>
+  <div class="grid2"><div class="field"><label>Weekly savings (₹)</label><input id="weekly" type="number" value="200"></div><div class="field"><label>Fine per missed week (₹)</label><input id="fine" type="number" value="50"></div>
+  <div class="field"><label>Weekly due day</label><select id="dueDay"><option>Wednesday</option><option>Monday</option><option>Tuesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div class="field"><label>Due time</label><input id="dueTime" type="time" value="21:00"></div>
+  <div class="field"><label>Loan interest (%) one-time</label><input id="interest" type="number" value="10"></div><div class="field"><label>Repayment period (weeks)</label><input id="weeks" type="number" value="20"></div></div>
+  <button class="primary" onclick="saveSettings()">Save demo settings</button>
+ </section>
+ <div class="notice"><b>Prototype only:</b> this version stores demo entries in this browser only. It is not connected to a shared database, OTP login, or secure role permissions yet. Do not enter real member or financial data.</div>
+ <footer>Kathir Self Help Group · App preview</footer>
+</main>
+<button class="fab" id="fab" onclick="showAdd()">＋</button>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><h2 id="modalTitle">Add record</h2><div id="modalBody"></div><div class="actions"><button class="light" onclick="closeModal()">Cancel</button><button class="primary" id="saveBtn" onclick="saveRecord()">Save</button></div></div></div>
+<script>
+const members=[{name:"Saiprasad P",role:"Secretary"},{name:"Shijeesh CT",role:"President"},{name:"Sabeesh N",role:"Treasurer"},{name:"Sumesh",role:"Member"},{name:"Shijiljith",role:"Member"},{name:"Lenish CT",role:"Member"},{name:"Rabish",role:"Member"},{name:"Althaf",role:"Member"},{name:"Jith",role:"Member"},{name:"Akhil M T",role:"Member"}];
+let savings=[],loans=[],accounts=[],kind="";
+const $=id=>document.getElementById(id), money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+function role(){return $("role").value}
+function changeRole(){ $("who").textContent=role()==="Secretary"?"Saiprasad P":role()==="President"?"Shijeesh CT":role()==="Treasurer"?"Sabeesh N":"Group Member"; $("fab").style.display=role()==="Member"?"none":"block"; }
+function openPanel(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");render();}
+function table(rows,heads){if(!rows.length)return '<div class="empty">No records yet.</div>';return '<div style="overflow:auto"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
+function render(){
+$("memberCount").textContent=members.length+" members";
+$("memberTable").innerHTML=table(members.map((m,i)=>`<tr><td>${i+1}</td><td>${m.name}</td><td>${m.role}</td></tr>`),["No.","Member name","Role"]);
+$("savingsTable").innerHTML=table(savings.map(x=>`<tr><td>${x.date}</td><td>${x.member}</td><td>${money(x.amount)}</td><td>${x.note||"—"}</td></tr>`),["Date","Member","Amount","Note"]);
+$("loansTable").innerHTML=table(loans.map(x=>`<tr><td>${x.member}</td><td>${money(x.principal)}</td><td>${x.weeks} weeks</td><td>${money(x.principal*(1+x.interest/100)-x.paid)}</td></tr>`),["Member","Loan","Term","Balance"]);
+$("accountsTable").innerHTML=table(accounts.map(x=>`<tr><td>${x.date}</td><td>${x.type}</td><td>${x.note}</td><td>${money(x.amount)}</td></tr>`),["Date","Type","Description","Amount"]);
+$("mySavings").textContent=money(savings.filter(x=>x.member==="Saiprasad P").reduce((a,x)=>a+x.amount,0));
+$("arrears").textContent=money(0);$("loanBalance").textContent=money(loans.reduce((a,x)=>a+x.principal*(1+x.interest/100)-x.paid,0));
+$("liabilities").textContent=money(0);$("cashBalance").textContent=money(accounts.reduce((a,x)=>a+(x.type==="Income"?x.amount:-x.amount),0));
+}
+function showAdd(){if(role()==="Member")return; $("modalTitle").textContent="Add a financial record";$("modalBody").innerHTML=`<div class="field"><label>Record type</label><select id="type" onchange="recordFields()"><option value="Savings">Savings</option><option value="New Loan">New Loan</option><option value="Loan Repayment">Loan Repayment</option><option value="Add Member">Add Member</option><option value="Fine">Fine</option><option value="Other Income">Other Income</option><option value="Expense">Expense</option></select></div><div id="extra"></div>`;recordFields();$("modal").classList.add("show")}
+function recordFields(){let t=$("type").value, memberOpts=members.map(m=>`<option>${m.name}</option>`).join("");let s="";
+if(["Savings","New Loan","Loan Repayment","Fine"].includes(t))s+=`<div class="field"><label>Member</label><select id="member">${memberOpts}</select></div>`;
+if(t==="Add Member")s+=`<div class="field"><label>Member name</label><input id="newName" placeholder="Full name"></div>`;
+if(t==="New Loan")s+=`<div class="grid2"><div class="field"><label>Principal (₹)</label><input id="amount" type="number"></div><div class="field"><label>Interest (%)</label><input id="int" type="number" value="${$("interest").value}"></div><div class="field"><label>Repayment weeks</label><input id="term" type="number" value="${$("weeks").value}"></div></div>`;
+else if(t!=="Add Member")s+=`<div class="field"><label>Amount (₹)</label><input id="amount" type="number" min="1"></div>`;
+if(t==="Loan Repayment")s+=`<div class="field"><label>Loan reference / note</label><input id="note" placeholder="Optional"></div>`;
+if(["Other Income","Expense","Fine"].includes(t))s+=`<div class="field"><label>Description</label><input id="note" placeholder="Description"></div>`;
+if(t!=="Add Member")s+=`<div class="field"><label>Date</label><input id="date" type="date" value="${new Date().toISOString().slice(0,10)}"></div>`;
+$("extra").innerHTML=s}
+function closeModal(){$("modal").classList.remove("show")}
+function saveRecord(){let t=$("type").value;if(t==="Add Member"){let n=$("newName").value.trim();if(!n)return alert("Enter member name");members.push({name:n,role:"Member"});}
+else{let amount=Number($("amount").value);if(!amount||amount<0)return alert("Enter a valid amount");let date=$("date").value,member=$("member")?.value||"",note=$("note")?.value||"";
+if(t==="Savings")savings.push({date,member,amount,note});
+else if(t==="New Loan")loans.push({member,principal:amount,interest:Number($("int").value),weeks:Number($("term").value),paid:0});
+else if(t==="Loan Repayment"){let l=loans.find(x=>x.member===member);if(l)l.paid+=amount;accounts.push({date,type:"Income",note:"Loan repayment - "+member,amount});}
+else if(t==="Fine"||t==="Other Income")accounts.push({date,type:"Income",note:(t==="Fine"?"Fine - ":"")+note,amount});
+else if(t==="Expense")accounts.push({date,type:"Expense",note,amount});
+}
+closeModal();render();alert("Saved in this browser demo only.")}
+function saveSettings(){if(role()!=="Secretary")return alert("Only the Secretary can change settings in the live app.");alert("Demo settings saved on this screen only.")}
+changeRole();render();
+</script>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {})); }
+</script>
+</body></html>
